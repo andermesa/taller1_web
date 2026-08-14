@@ -1,0 +1,730 @@
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    /* Fondo oscuro para darle un aspecto más serio */
+    background: #1f2937;
+
+    color: #1f2937;
+
+    min-height: 100vh;
+
+    padding: 45px 20px;
+
+    position: relative;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+.encabezado {
+    text-align: center;
+
+    color: white;
+
+    margin-bottom: 38px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.encabezado h1 {
+    font-size: 48px;
+
+    margin-bottom: 12px;
+
+    letter-spacing: -1px;
+}
+
+.encabezado h2 {
+    font-size: 20px;
+
+    margin-bottom: 10px;
+
+    font-weight: 600;
+}
+
+.encabezado p {
+    font-size: 18px;
+
+    color: #d1d5db;
+}
+
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+   ========================================================= */
+
+.contenedor {
+    width: min(100%, 1000px);
+
+    margin: 0 auto;
+
+    background: #ffffff;
+
+    border-radius: 22px;
+
+    padding: 36px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.25);
+
+    position: relative;
+
+    z-index: 3;
+}
+
+
+/* =========================================================
+   FORMULARIO
+   ========================================================= */
+
+.formulario {
+    display: flex;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+#entrada-tarea {
+    flex: 1;
+
+    padding: 17px 20px;
+
+    border: 2px solid #d1d5db;
+
+    border-radius: 12px;
+
+    font-size: 17px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+#entrada-tarea:focus {
+    border-color: #374151;
+
+    box-shadow: 0 0 0 3px rgba(55, 65, 81, 0.12);
+}
+
+#boton-agregar {
+    border: none;
+
+    background: #374151;
+
+    color: white;
+
+    padding: 0 25px;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#boton-agregar:hover {
+    background: #111827;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   MENSAJE DE ERROR
+   ========================================================= */
+
+.mensaje-error {
+    min-height: 20px;
+
+    color: #dc2626;
+
+    font-size: 14px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   FILTROS
+   ========================================================= */
+
+.filtros {
+    display: flex;
+
+    gap: 10px;
+
+    margin: 20px 0 25px;
+}
+
+.boton-filtro {
+    background: white;
+
+    color: #374151;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 25px;
+
+    padding: 10px 20px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.boton-filtro:hover {
+    background: #f3f4f6;
+}
+
+.boton-filtro.activo {
+    background: #374151;
+
+    color: white;
+
+    border-color: #374151;
+}
+
+
+/* =========================================================
+   LISTA DE TAREAS
+   ========================================================= */
+
+.lista-tareas {
+    list-style: none;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-height: 50px;
+}
+
+
+/* Cada tarea */
+.tarea {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    border: 1px solid #e5e7eb;
+
+    background: #f9fafb;
+
+    border-radius: 14px;
+
+    padding: 15px 18px;
+
+    transition: 0.2s;
+}
+
+.tarea:hover {
+    border-color: #9ca3af;
+
+    transform: translateY(-1px);
+}
+
+
+/* Checkbox */
+.checkbox-tarea {
+    width: 21px;
+
+    height: 21px;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+
+/* Información de la tarea */
+.informacion-tarea {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.texto-tarea {
+    font-size: 17px;
+
+    color: #111827;
+
+    word-break: break-word;
+}
+
+.fecha-tarea {
+    display: block;
+
+    font-size: 13px;
+
+    color: #9ca3af;
+
+    margin-top: 5px;
+}
+
+
+/* Cuando una tarea está completada */
+.tarea.completada .texto-tarea {
+    text-decoration: line-through;
+
+    color: #9ca3af;
+}
+
+
+/* Botones de editar y eliminar */
+.acciones-tarea {
+    display: flex;
+
+    gap: 8px;
+}
+
+.boton-editar,
+.boton-eliminar {
+    border: none;
+
+    background: transparent;
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 8px;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.boton-editar:hover {
+    background: #e5e7eb;
+}
+
+.boton-eliminar:hover {
+    background: #fee2e2;
+}
+
+
+/* =========================================================
+   MENSAJE CUANDO NO HAY TAREAS
+   ========================================================= */
+
+.mensaje-vacio {
+    text-align: center;
+
+    color: #9ca3af;
+
+    font-size: 17px;
+
+    padding: 45px 10px;
+}
+
+
+/* =========================================================
+   PROGRESO
+   ========================================================= */
+
+.progreso {
+    margin-top: 25px;
+}
+
+#contador {
+    text-align: center;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: #111827;
+
+    margin-bottom: 12px;
+}
+
+.barra-progreso {
+    width: 100%;
+
+    height: 12px;
+
+    background: #e5e7eb;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+#barra-progreso-interna {
+    width: 0%;
+
+    height: 100%;
+
+    background: #374151;
+
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+}
+
+
+/* =========================================================
+   ESTADÍSTICAS
+   ========================================================= */
+
+.estadisticas {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+.estadistica {
+    background: #f3f4f6;
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+.estadistica strong {
+    display: block;
+
+    font-size: 28px;
+
+    color: #111827;
+
+    margin-bottom: 5px;
+}
+
+.estadistica span {
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   BOTÓN BORRAR COMPLETADAS
+   ========================================================= */
+
+.boton-borrar {
+    display: block;
+
+    margin: 25px auto 0;
+
+    padding: 11px 22px;
+
+    border-radius: 9px;
+
+    border: 1px solid #dc2626;
+
+    background: white;
+
+    color: #dc2626;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    transition: 0.2s;
+}
+
+.boton-borrar:hover {
+    background: #dc2626;
+
+    color: white;
+}
+
+
+/* =========================================================
+   DECORACIÓN
+   ========================================================= */
+
+/*
+    Los emojis funcionan como pequeños elementos decorativos
+    alrededor de la aplicación. No afectan la funcionalidad.
+*/
+
+.decoracion {
+    position: fixed;
+
+    font-size: 38px;
+
+    opacity: 0.75;
+
+    z-index: 1;
+
+    user-select: none;
+
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.decoracion-1 {
+    left: 5%;
+
+    top: 15%;
+}
+
+.decoracion-2 {
+    left: 7%;
+
+    top: 32%;
+}
+
+.decoracion-3 {
+    left: 5%;
+
+    bottom: 25%;
+}
+
+.decoracion-4 {
+    right: 6%;
+
+    top: 18%;
+}
+
+.decoracion-5 {
+    right: 8%;
+
+    top: 38%;
+}
+
+.decoracion-6 {
+    right: 5%;
+
+    bottom: 25%;
+}
+
+
+/* =========================================================
+   SÍMBOLOS MATEMÁTICOS DE FONDO
+   ========================================================= */
+
+/*
+    Estos símbolos tienen poca opacidad para que funcionen
+    como una textura de fondo sin distraer de la aplicación.
+*/
+
+.simbolo {
+    position: fixed;
+
+    color: white;
+
+    opacity: 0.06;
+
+    font-weight: bold;
+
+    user-select: none;
+
+    z-index: 0;
+}
+
+.simbolo-1 {
+    font-size: 100px;
+
+    top: 10%;
+
+    left: 20%;
+}
+
+.simbolo-2 {
+    font-size: 90px;
+
+    top: 60%;
+
+    left: 15%;
+}
+
+.simbolo-3 {
+    font-size: 110px;
+
+    bottom: 5%;
+
+    left: 30%;
+}
+
+.simbolo-4 {
+    font-size: 100px;
+
+    top: 12%;
+
+    right: 22%;
+}
+
+.simbolo-5 {
+    font-size: 90px;
+
+    top: 55%;
+
+    right: 15%;
+}
+
+.simbolo-6 {
+    font-size: 75px;
+
+    bottom: 10%;
+
+    right: 30%;
+}
+
+.simbolo-7 {
+    font-size: 65px;
+
+    top: 35%;
+
+    left: 24%;
+}
+
+.simbolo-8 {
+    font-size: 100px;
+
+    top: 42%;
+
+    right: 25%;
+}
+
+
+/* Animación sencilla para los elementos decorativos */
+@keyframes flotar {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* =========================================================
+   DISEÑO RESPONSIVO
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 25px 12px;
+    }
+
+    .encabezado h1 {
+        font-size: 36px;
+    }
+
+    .encabezado h2 {
+        font-size: 16px;
+    }
+
+    .contenedor {
+        padding: 22px;
+    }
+
+    .formulario {
+        flex-direction: column;
+    }
+
+    #boton-agregar {
+        padding: 14px;
+    }
+
+    .estadisticas {
+        grid-template-columns: 1fr;
+    }
+
+    .decoracion {
+        font-size: 26px;
+    }
+
+    .simbolo {
+        display: none;
+    }
+}
+
+
+
+.personaje,
+.libro,
+.lapiz {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+
+.personaje-1 {
+    left: 2%;
+    bottom: 8%;
+    font-size: 75px;
+    transform: rotate(-5deg);
+}
+
+
+.personaje-2 {
+    right: 2%;
+    top: 12%;
+    font-size: 75px;
+    transform: rotate(5deg);
+}
+
+
+.libro-1 {
+    left: 3%;
+    top: 18%;
+    font-size: 60px;
+    transform: rotate(-12deg);
+}
+
+.libro-2 {
+    right: 4%;
+    bottom: 15%;
+    font-size: 65px;
+    transform: rotate(10deg);
+}
+
+
+.lapiz {
+    right: 17%;
+    top: 8%;
+    font-size: 50px;
+    transform: rotate(25deg);
+}
+
+
+
+
+.contenedor {
+    position: relative;
+    z-index: 10;
+}

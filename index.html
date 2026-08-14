@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Hace que la página se adapte correctamente a celulares y computadores -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi Lista de Tareas</title>
+
+    <!-- Conectamos el archivo de estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!--
+        Estos elementos son solamente decorativos.
+        No tienen ninguna función dentro de la aplicación.
+        Los dejamos fuera del contenedor principal para que
+        aparezcan alrededor de la lista.
+    -->
+    <div class="decoracion decoracion-1">👨‍🎓</div>
+    <div class="decoracion decoracion-2">👩‍🎓</div>
+    <div class="decoracion decoracion-3">📚</div>
+    <div class="decoracion decoracion-4">📖</div>
+    <div class="decoracion decoracion-5">✏️</div>
+    <div class="decoracion decoracion-6">🎓</div>
+
+    <!-- Símbolos matemáticos de fondo -->
+    <div class="simbolo simbolo-1">∑</div>
+    <div class="simbolo simbolo-2">π</div>
+    <div class="simbolo simbolo-3">√</div>
+    <div class="simbolo simbolo-4">∞</div>
+    <div class="simbolo simbolo-5">∫</div>
+    <div class="simbolo simbolo-6">x²</div>
+    <div class="simbolo simbolo-7">f(x)</div>
+    <div class="simbolo simbolo-8">+</div>
+
+    <!-- Encabezado de la aplicación -->
+    <header class="encabezado">
+
+        <h1>Mi Lista de Tareas</h1>
+
+        <!-- Información del estudiante -->
+        <h2>Anderson Mesa - 202112115</h2>
+
+        <p>Organiza tus pendientes y alcanza tus objetivos.</p>
+
+    </header>
+
+
+    <!-- Contenedor principal de la aplicación -->
+    <main class="contenedor">
+
+        <!--
+            Formulario para agregar una nueva tarea.
+            Al presionar el botón o Enter se ejecutará el evento
+            submit desde JavaScript.
+        -->
+        <form id="formulario-tarea" class="formulario">
+
+            <input
+                type="text"
+                id="entrada-tarea"
+                placeholder="Escribir una tarea..."
+                autocomplete="off"
+            >
+
+            <button type="submit" id="boton-agregar">
+                + Agregar
+            </button>
+
+        </form>
+
+
+        <!-- Mensaje que aparece cuando el usuario intenta agregar algo vacío -->
+        <p id="mensaje-error" class="mensaje-error"></p>
+
+
+        <!-- Botones para filtrar las tareas -->
+        <div class="filtros">
+
+            <button
+                type="button"
+                class="boton-filtro activo"
+                data-filtro="todas"
+            >
+                Todas
+            </button>
+
+            <button
+                type="button"
+                class="boton-filtro"
+                data-filtro="pendientes"
+            >
+                Pendientes
+            </button>
+
+            <button
+                type="button"
+                class="boton-filtro"
+                data-filtro="completadas"
+            >
+                Completadas
+            </button>
+
+        </div>
+
+
+        <!--
+            Aquí JavaScript va a crear las tareas.
+            No escribimos las tareas directamente en HTML porque
+            el estado de la aplicación está en JavaScript.
+        -->
+        <ul id="lista-tareas" class="lista-tareas"></ul>
+
+
+        <!-- Mensaje cuando no existen tareas -->
+        <p id="mensaje-vacio" class="mensaje-vacio">
+            No hay tareas todavía.
+        </p>
+
+
+        <!-- Contador principal -->
+        <div class="progreso">
+
+            <p id="contador">
+                0 de 0 completadas
+            </p>
+
+            <!-- Barra visual del progreso -->
+            <div class="barra-progreso">
+                <div id="barra-progreso-interna"></div>
+            </div>
+
+        </div>
+
+
+        <!-- Estadísticas -->
+        <section class="estadisticas">
+
+            <div class="estadistica">
+                <strong id="total-tareas">0</strong>
+                <span>Total</span>
+            </div>
+
+            <div class="estadistica">
+                <strong id="total-completadas">0</strong>
+                <span>Completadas</span>
+            </div>
+
+            <div class="estadistica">
+                <strong id="total-pendientes">0</strong>
+                <span>Pendientes</span>
+            </div>
+
+        </section>
+
+
+        <!-- Botón para eliminar todas las tareas completadas -->
+        <button
+            type="button"
+            id="boton-borrar-completadas"
+            class="boton-borrar"
+        >
+            Borrar completadas
+        </button>
+
+    </main>
+
+
+    <!-- Archivo JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
